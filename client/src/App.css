@@ -1,0 +1,252 @@
+/* General reset and styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+}
+
+.App {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.flowchart-image {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Clickable box styling with hover and active effects */
+.clickable-box {
+  border: 2px solid transparent;
+  position: absolute;
+  cursor: pointer;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.clickable-box:hover {
+  border-color: #6200ea;
+
+  background-color: rgba(98, 0, 234, 0.1);
+}
+
+.clickable-box:active {
+  background-color: rgba(98, 0, 234, 0.2);
+}
+
+/* Adjust positions and sizes based on percentage */
+.previous-consensus {
+  top: 100%;
+  left: 35%;
+  width: 28%;
+  height: 7%;
+}
+
+.make-edit {
+  top: 200%;
+  left: 12%;
+  width: 28%;
+  height: 7%;
+}
+
+.article-edited {
+  top: 37%;
+  left: 6%;
+  width: 30%;
+  height: 7%;
+}
+
+.seek-compromise {
+  top: 20%;
+  left: 56%;
+  width: 30%;
+  height: 7%;
+}
+
+.agree-change {
+  top: 42%;
+  left: 60%;
+  width: 28%;
+  height: 7%;
+}
+
+.new-consensus {
+  top: 62%;
+  left: 30%;
+  width: 28%;
+  height: 7%;
+}
+
+/* Language Switcher */
+.language-switcher {
+  margin: 20px 0;
+  display: flex;
+  gap: 10px;
+}
+
+.lang-btn {
+  padding: 10px 20px;
+  border: 1px solid #6200ea;
+  background-color: #ffffff;
+  color: #6200ea;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  border-radius: 5px;
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+  background-color: #6200ea;
+  color: #ffffff;
+}
+
+/* Content section */
+.content-section {
+  margin-top: 10px;
+  padding: 100px;
+  width: 80%;
+  max-width: 1000px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.content-section p {
+  font-size: 18px;
+  color: #333;
+}
+
+.save-btn {
+  font-size: 14px;
+  background: #f1dcf3;
+  color: #c61cd5;
+  padding: 8px;
+ margin-right:10px;
+ border-color: #c61cd5;
+ border-style: ridge;
+ border-radius: 5px;
+ 
+}
+
+.edit-btn {
+  font-size: 14px;
+  background: #f1dcf3;
+  color: #c61cd5;
+  padding: 8px;
+ margin-right:10px;
+ border-color: #c61cd5;
+ border-style: ridge;
+ border-radius: 5px;
+ 
+}
+
+.status-message {
+  font-size: 14px;
+  color: #c61cd5;
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.dropdown-row {
+  
+  display: flex;
+  gap: 1rem;         /* Space between dropdowns */
+  align-items: center;
+}
+.rule-row {
+  
+  display: flex;
+  gap: 1rem;         /* Space between dropdowns */
+  align-items: left;
+}
+
+.rule-column {
+  margin-top: 10px;
+  padding: 10px;
+  width: 750px;
+  background-color: #fbefef;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(159, 91, 91, 0.1);
+  text-align: center;
+}
+/* Sidebar styles */
+.sidebar {
+  position: absolute; /* Absolute positioning */
+  top: 0;
+  left: -200px; /* Initially hidden */
+  width: 200px; /* Width of the sidebar */
+  height: 100%;
+  background-color: #6200ea; /* Background color */
+  color: white; /* Text color */
+  padding: 20px;
+  transition: left 0.3s ease; /* Smooth slide effect */
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.3); /* Shadow effect */
+  z-index: 100; /* Ensure it appears above other content */
+}
+
+/* Open state for the sidebar */
+.sidebar.open {
+  left: 0; /* Slide in */
+}
+
+.sidebar p {
+  margin: 15px 0; /* Margin for paragraphs */
+  cursor: pointer; /* Pointer cursor for navigation */
+  transition: color 0.3s; /* Transition effect on hover */
+}
+
+.sidebar p:hover {
+  color: #ffeb3b; /* Change color on hover */
+}
+
+/* Hamburger menu button styles */
+.hamburger {
+  background-color: #6200ea; /* Hamburger button color */
+  color: white; /* Hamburger button text color */
+  border: none; /* Remove border */
+  padding: 10px; /* Padding for button */
+  cursor: pointer; /* Pointer cursor */
+  position: absolute; /* Position absolute to float above content */
+  top: 20px; /* Positioning */
+  left: 20px; /* Positioning */
+  z-index: 101; /* Ensure it appears above sidebar */
+  border-radius: 5px; /* Rounded corners */
+  transition: background-color 0.3s; /* Smooth background transition */
+}
+
+.hamburger:hover {
+  background-color: #3700b3; /* Darker on hover */
+}
+
+/* Close button styles */
+.close-sidebar {
+  background: none; /* Remove background */
+  border: none; /* Remove border */
+  color: white; /* Close button text color */
+  font-size: 24px; /* Font size */
+  cursor: pointer; /* Pointer cursor */
+  margin-bottom: 20px; /* Space below the close button */
+}
+
+.ace_custom-keyword {
+  color: Blue !important;
+  font-weight: bold;
+}

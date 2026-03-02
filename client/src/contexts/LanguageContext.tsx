@@ -76,6 +76,13 @@ const translations: Record<Language, Record<string, string>> = {
     starts_with: "Starts with",
     ends_with: "Ends with",
     matches: "Matches",
+    departments: "Departments",
+    departmentName: "Department Name",
+    add: "Add",
+    addRuleCard: "Add Rule Card",
+    addCondition: "Add Condition",
+    deleteCard: "Remove",
+    deleteCardConfirm: "Are you sure you want to delete this entire rule card?",
   },
   ar: {
     appTitle: "محرر قواعد DSL",
@@ -147,6 +154,13 @@ const translations: Record<Language, Record<string, string>> = {
     starts_with: "يبدأ بـ",
     ends_with: "ينتهي بـ",
     matches: "يطابق",
+    departments: "الأقسام",
+    departmentName: "اسم القسم",
+    add: "إضافة",
+    addRuleCard: "إضافة بطاقة قاعدة",
+    addCondition: "إضافة شرط",
+    deleteCard: "إزالة",
+    deleteCardConfirm: "هل أنت متأكد من حذف بطاقة القاعدة هذه بالكامل؟",
   },
 };
 

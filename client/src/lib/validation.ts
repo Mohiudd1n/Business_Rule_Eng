@@ -107,16 +107,21 @@ export function rulesToDSL(rules: Rule[]): string {
         rule.keyword === "if"
           ? "If"
           : rule.keyword === "and_if"
-          ? "And if"
-          : rule.keyword === "or_if"
-          ? "Or if"
-          : "Then";
+            ? "And if"
+            : rule.keyword === "or_if"
+              ? "Or if"
+              : "Then";
 
-      if (rule.keyword === "then") {
-        return `${keyword} ${rule.value}`;
+      let prefix = "";
+      if (rule.keyword === "if" && rule.ruleName) {
+        prefix = `// Rule Name: ${rule.ruleName}\n`;
       }
 
-      return `${keyword} "${escapeValue(rule.object)}" "${escapeValue(rule.attribute)}" "${escapeValue(rule.operator)}" "${escapeValue(rule.value)}"`;
+      if (rule.keyword === "then") {
+        return `${prefix}${keyword} ${rule.value}`;
+      }
+
+      return `${prefix}${keyword} "${escapeValue(rule.object)}" "${escapeValue(rule.attribute)}" "${escapeValue(rule.operator)}" "${escapeValue(rule.value)}"`;
     })
     .join("\n");
 }
@@ -126,22 +131,32 @@ function escapeValue(value: string): string {
 }
 export function parseDSL(dsl: string): Rule[] {
   const lines = dsl.split("\n").filter((line) => line.trim());
-  return lines.map((line, index) => {
+  const parsedRules: Rule[] = [];
+  let nextRuleName: string | undefined = undefined;
+
+  lines.forEach((line, index) => {
     const trimmed = line.trim();
+    if (trimmed.startsWith("// Rule Name:")) {
+      nextRuleName = trimmed.substring(13).trim();
+      return;
+    }
+    if (trimmed.startsWith("//")) return; // skip other comments
+
     let keyword: Rule["keyword"] = "if";
     let rest = trimmed;
 
     if (trimmed.toLowerCase().startsWith("then")) {
       keyword = "then";
       rest = trimmed.substring(4).trim();
-      return {
+      parsedRules.push({
         id: `rule-${Date.now()}-${index}`,
         keyword,
         object: "",
         attribute: "",
         operator: "",
         value: rest,
-      };
+      });
+      return;
     } else if (trimmed.toLowerCase().startsWith("and if")) {
       keyword = "and_if";
       rest = trimmed.substring(6).trim();
@@ -153,22 +168,17 @@ export function parseDSL(dsl: string): Rule[] {
       rest = trimmed.substring(2).trim();
     }
 
-    // const parts = rest.split(/\s+/);
-    // const object = parts[0] || "";
-    // const attribute = parts[1] || "";
-    // const operator = parts[2] || "";
-    // const value = parts.slice(3).join(" ") || "";
- // CHANGE 2: Use regex to extract quoted fields instead of simple space split
- const objectMatch = rest.match(/"([^"]+)"/);
- const attributeMatch = rest.match(/"([^"]+)"\s+"([^"]+)"/); // After object
- const operatorMatch = rest.match(/"([^"]+)"\s+"([^"]+)"\s+"([^"]+)"/); // After attribute
- const valueMatch = rest.match(/"([^"]+)"\s+"([^"]+)"\s+"([^"]+)"\s+"([^"]+)"/); // Last quoted value
+    const objectMatch = rest.match(/"([^"]+)"/);
+    const attributeMatch = rest.match(/"([^"]+)"\s+"([^"]+)"/);
+    const operatorMatch = rest.match(/"([^"]+)"\s+"([^"]+)"\s+"([^"]+)"/);
+    const valueMatch = rest.match(/"([^"]+)"\s+"([^"]+)"\s+"([^"]+)"\s+"([^"]+)"/);
 
- const object = objectMatch ? unescapeValue(objectMatch[1]) : "";
- const attribute = attributeMatch ? unescapeValue(attributeMatch[2]) : "";
- const operator = operatorMatch ? unescapeValue(operatorMatch[3]) : "";
- const value = valueMatch ? unescapeValue(valueMatch[4]) : "";
-    return {
+    const object = objectMatch ? unescapeValue(objectMatch[1]) : "";
+    const attribute = attributeMatch ? unescapeValue(attributeMatch[2]) : "";
+    const operator = operatorMatch ? unescapeValue(operatorMatch[3]) : "";
+    const value = valueMatch ? unescapeValue(valueMatch[4]) : "";
+
+    const rule: Rule = {
       id: `rule-${Date.now()}-${index}`,
       keyword,
       object,
@@ -176,7 +186,13 @@ export function parseDSL(dsl: string): Rule[] {
       operator,
       value,
     };
+    if (keyword === "if" && nextRuleName) {
+      rule.ruleName = nextRuleName;
+      nextRuleName = undefined;
+    }
+    parsedRules.push(rule);
   });
+  return parsedRules;
 }
 // CHANGE 3: Add companion unescape function (matches escapeValue)
 function unescapeValue(value: string): string {

@@ -8,6 +8,7 @@ export const ruleSchema = z.object({
   operator: z.string(),
   value: z.string(),
   valueAr: z.string().optional(),
+  ruleName: z.string().optional(),
 });
 
 export const configurationSchema = z.object({
@@ -20,11 +21,12 @@ export type Rule = z.infer<typeof ruleSchema>;
 export type Configuration = z.infer<typeof configurationSchema>;
 
 export const defaultConfiguration: Configuration = {
-  objects: ["candidate", "city", "document"],
+  objects: ["candidate", "city", "document", "patient"],
   attributes: {
     candidate: ["age", "name", "experience"],
     city: ["name", "population", "country"],
     document: ["status", "type", "category"],
+    patient: ["age", "condition", "Wheelchair"],
   },
   operators: ["<=", ">=", "=", "is", "contains", ">", "<", "!="],
 };
